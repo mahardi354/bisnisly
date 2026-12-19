@@ -1848,7 +1848,7 @@
        ========================================================================== */
     var CONFIG = {
       brandName: "WarungKlik",
-      waNumber: "085227272999",
+      waNumber: "", // Dikosongkan agar aman dibagikan. Mitra bisa memakai link dengan ?wa=08xxxxxxxxxx (contoh: menu-qr.html?wa=081234567890)
       demoUrl: "", // Opsional: isi link URL halaman demo asli jika sudah di-upload
       priceHemat: "Rp 149.000",
       priceHematCoret: "Rp 350.000", // Harga normal (dicoret). Kosongkan untuk menyembunyikan.
@@ -1858,7 +1858,8 @@
     };
 
     (function () {
-      var cleanWa = String(CONFIG.waNumber || "").replace(/\D/g, "");
+      var qsWa = new URLSearchParams(window.location.search).get("wa");
+      var cleanWa = String(qsWa || CONFIG.waNumber || "").replace(/\D/g, "");
       if (cleanWa.indexOf("0") === 0) cleanWa = "62" + cleanWa.slice(1);
 
       function waLink(message) {
