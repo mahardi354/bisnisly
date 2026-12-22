@@ -1524,7 +1524,18 @@
           </div>
         </div>
       </div>
-    </section>
+    <style>
+.vids{display:flex;gap:16px;justify-content:center;max-width:620px;margin:32px auto 0;padding:0 16px}
+.vids figure{margin:0;flex:1;max-width:280px;text-align:center}
+.vids video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#111;border-radius:16px}
+.vids figcaption{margin-top:8px;font-weight:700}
+@media(max-width:540px){.vids{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory}.vids figure{flex:0 0 72%;scroll-snap-align:start}}
+</style>
+<div class="vids"><figure><video controls playsinline preload="metadata" aria-label="Video Makan di Tempat" src="assets/dine-in.mp4#t=0.1"></video><figcaption>Makan di Tempat</figcaption></figure><figure><video controls playsinline preload="metadata" aria-label="Video Pesan Antar" src="assets/do.mp4#t=0.1"></video><figcaption>Pesan Antar</figcaption></figure></div>
+<script>
+document.querySelectorAll('.vids video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('.vids video').forEach(function(o){if(o!==v)o.pause()})})});
+</script>
+</section>
 
     <!-- 5. KEY FEATURES (6 CARDS) -->
     <section class="section section-alt">
