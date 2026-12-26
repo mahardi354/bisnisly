@@ -41,7 +41,7 @@ main{display:flex;flex-direction:column}.fill{order:1;margin-top:14px}#panel{ord
 <body>
 <main>
 <h1>Skrip chat WarungKlik khusus DO (pesan antar)</h1>
-<div class="fill"><label>Nama kamu<input id="aku" placeholder="contoh: Alisha"></label><label>Nama pemilik atau admin (opsional)<input id="sapa" placeholder="contoh: Rina"></label><label>Nama usaha<input id="usaha" placeholder="contoh: Dapur Bu Sari"></label><label>Menu andalan<input id="menu" placeholder="contoh: ayam geprek"></label><label>Paket yang ditawarkan<select id="harga"><option value="Rp149.000">Sat-Set Rp149.000</option><option value="Rp199.000">Juragan Rp199.000</option></select></label></div>
+<div class="fill"><label>Nama kamu<input id="aku" autocapitalize="words" placeholder="contoh: Alisha"></label><label>Nama pemilik atau admin (opsional)<input id="sapa" autocapitalize="words" placeholder="contoh: Rina"></label><label>Nama usaha<input id="usaha" autocapitalize="words" placeholder="contoh: Dapur Bu Sari"></label><label>Menu andalan<input id="menu" placeholder="contoh: ayam geprek"></label><label>Paket yang ditawarkan<select id="harga"><option value="Rp149.000">Sat-Set Rp149.000</option><option value="Rp199.000">Juragan Rp199.000</option></select></label></div>
 <div class="tabs" role="tablist"></div>
 <div id="panel" role="tabpanel"></div>
 </main>
@@ -59,7 +59,9 @@ const bar=document.querySelector(".tabs"),panel=document.getElementById("panel")
 T.forEach(t=>{const b=document.createElement("button");b.textContent=t.n;b.id=t.id+"-tab";b.setAttribute("role","tab");b.onclick=()=>{history.replaceState(null,"","#"+t.id);show()};bar.append(b)});
 const HON=/^(kak|kakak|bang|mas|mbak|mba|bu|ibu|pak|bapak|om|tante|teh|kang|cik)\s/i,EMPTY={aku:"[nama kamu]",sapa:"",usaha:"[nama usaha]",menu:"[menu andalan]"};
 const esc=x=>x.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-function fill(x){return x.replace(/\{(aku|sapa|usaha|menu|harga)\}/g,(m,k)=>{let v=document.getElementById(k).value.trim();if(k==="sapa")v=v?(HON.test(v+" ")?v:"Kak "+v):"Kak";return "<mark>"+esc(v||EMPTY[k])+"</mark>"})}
+const kapital=v=>v.replace(/(^|[\s(\/-])(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
+["aku","sapa","usaha"].forEach(i=>document.getElementById(i).addEventListener("change",e=>{e.target.value=kapital(e.target.value)}));
+function fill(x){return x.replace(/\{(aku|sapa|usaha|menu|harga)\}/g,(m,k)=>{let v=document.getElementById(k).value.trim();if(k==="aku"||k==="sapa"||k==="usaha")v=kapital(v);if(k==="sapa")v=v?(HON.test(v+" ")?v:"Kak "+v):"Kak";return "<mark>"+esc(v||EMPTY[k])+"</mark>"})}
 document.querySelector(".fill").addEventListener("input",()=>show());
 function show(){const t=T.find(x=>"#"+x.id===location.hash)||T[0];
 [...bar.children].forEach(b=>b.setAttribute("aria-selected",b.id===t.id+"-tab"));
